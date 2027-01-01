@@ -1,5 +1,10 @@
 # NoCSentinel
 
+[![Simulation in Python](https://img.shields.io/badge/Simulation-Python-3776AB?logo=python&logoColor=white)](simulator/)
+[![Detection with scikit-learn](https://img.shields.io/badge/Detection-scikit--learn-F7931E)](detection/models.py)
+[![Hardware detector in VHDL](https://img.shields.io/badge/Hardware-VHDL-654A91)](hardware/detector.vhd)
+[![Dashboard with 16 paired runs](https://img.shields.io/badge/Dashboard-16_paired_runs-187B72)](dashboard/index.html)
+
 NoCSentinel simulates a 4 × 4 network-on-chip to answer a practical question: can a router detect when one source sends an unusual amount of traffic, and does limiting that source help legitimate packets get through?
 
 The project compares three detectors on the same simulated workloads and exports the trained decision tree to VHDL.
