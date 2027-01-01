@@ -1,6 +1,10 @@
 # NoCSentinel
 
-NoCSentinel simulates traffic in a 4 × 4 network on chip, detects unusual injection rates and evaluates the effect of temporarily limiting a source. The French-language [offline dashboard](dashboard/index.html) includes 16 paired runs. Open it directly in a browser, choose a scenario and seed, then select a router and observation window. Toggle mitigation to inspect the same offered traffic under the two policies.
+NoCSentinel simulates a 4 × 4 network-on-chip to answer a practical question: can a router detect when one source sends an unusual amount of traffic, and does limiting that source help legitimate packets get through?
+
+The project compares three detectors on the same simulated workloads and exports the trained decision tree to VHDL.
+
+The French-language [offline dashboard](dashboard/index.html) includes 16 paired runs. Download `dashboard/index.html` and open it in a browser, choose a scenario and seed, then select a router and observation window. Toggle mitigation to inspect the same offered traffic under the two policies.
 
 ## Experimental results
 
