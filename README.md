@@ -11,6 +11,23 @@ The project compares three detectors on the same simulated workloads and exports
 
 The French-language [offline dashboard](dashboard/index.html) includes 16 paired runs. Download `dashboard/index.html` and open it in a browser, choose a scenario and seed, then select a router and observation window. Toggle mitigation to inspect the same offered traffic under the two policies.
 
+## Architecture
+
+NetworkX defines the 4 × 4 mesh. SimPy moves packets along XY routes, models contention on each directed link, and tracks each router’s bounded waiting queue. The diagram follows a replay with mitigation enabled.
+
+```mermaid
+flowchart TD
+    traffic["Offered packet trace"] --> gate["Per-source injection quota"]
+    gate -->|Admitted packets| mesh["Mesh simulator"]
+    mesh --> monitor["Per-router window measurements"]
+    monitor -->|At window close| tree["Trained decision tree"]
+    tree -->|Flagged sources for next window| gate
+```
+
+For example, if a source injects 18 packets during the window ending at time 60, it crosses the learned threshold of 17. At time 60 the controller flags that source and admits up to 10 of its packets during the next window. Other sources keep their own admission state.
+
+The offline dashboard embeds measurements and decisions from paired replays of the same trace with mitigation enabled and disabled. A separate export step translates the trained tree into a combinational VHDL detector with an 8-bit packet-count input and a one-bit alert output. [Dashboard builder](dashboard/build.py) · [VHDL export](experiments/export_tree.py)
+
 ## Experimental results
 
 The original held-out test contains 5,120 router windows from 16 runs. Forty positive windows come from four simulated source spikes. Training, validation and test runs use distinct seeds. Detection delay is measured at window close.
